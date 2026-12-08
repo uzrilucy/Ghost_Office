@@ -1,5 +1,5 @@
 (() => {
-  const R = window.RANKS, OFFICE = window.OFFICE, ANOM = window.ANOMALIES;
+  const R = window.RANKS, OFFICE = window.OFFICE, ANOM = window.ANOMALIES, BEST = window.BESTIARY || [];
   const IMG = 'assets/img/chars/';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = (s, el = document) => el.querySelector(s);
@@ -33,6 +33,41 @@
     </button>`;
   }).join('');
 
+  /* ── 괴이도감 : 서랍 · 분포 · 색인 카드 ── */
+  const ORDER = ['platform', 'local', 'express', 'limited', 'terminus'];
+  const drawers = [['all', '전체', 'ALL', BEST.length]].concat(
+    ORDER.map(k => [k, R[k].ko, R[k].en, BEST.filter(b => b.r0 === k).length]).filter(d => d[3]));
+  $('#drawers').innerHTML = drawers.map(([k, ko, en, n], i) => `
+    <button class="drawer" role="tab" data-r="${k}" aria-selected="${i === 0}" ${k !== 'all' ? `style="--c:${R[k].c}"` : ''}>
+      <span class="dl-frame"><b>${ko}</b><small>${en}</small></span>
+      <span class="dl-count">${String(n).padStart(2, '0')} 종</span>
+      <span class="dl-pull" aria-hidden="true"></span>
+    </button>`).join('');
+  $('#census').innerHTML = BEST.map(b => `<i data-r="${b.r0}" style="--c:${R[b.r0].c}"></i>`).join('');
+  $('#cardfile').innerHTML = BEST.map((b, i) => {
+    const r = R[b.r0], t = R[b.r1];
+    return `
+    <button class="bcard" data-kind="bestiary" data-id="${b.no}" data-r="${b.r0}" style="--c:${r.c};--c2:${t.c};--i:${i}" aria-label="도감 ${b.no} ${esc(b.ko)} 열람">
+      <span class="bc-clip" aria-hidden="true"></span>
+      <span class="bc-head"><span class="bc-no">No.<b>${b.no}</b></span><span class="bc-site">${esc(b.site)}</span></span>
+      <span class="bc-name">${esc(b.ko)}<small>${b.en}</small></span>
+      <span class="bc-line">${esc(b.line)}</span>
+      <span class="bc-foot"><span class="stamp">${r.ko}</span><span class="bc-arrow">LINE CHANGE</span><span class="stamp turn">${t.ko}</span></span>
+      ${b.secret ? '<span class="bc-seal" aria-hidden="true">CLASSIFIED</span>' : ''}
+      <span class="bc-hole" aria-hidden="true"></span>
+    </button>`;
+  }).join('');
+  function filterRank(k) {
+    document.querySelectorAll('#drawers .drawer').forEach(d => d.setAttribute('aria-selected', d.dataset.r === k));
+    let i = 0;
+    document.querySelectorAll('#cardfile .bcard').forEach(c => {
+      const on = k === 'all' || c.dataset.r === k;
+      c.hidden = !on;
+      if (on) { c.style.setProperty('--i', i++); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; }
+    });
+    document.querySelectorAll('#census i').forEach(t => t.classList.toggle('off', k !== 'all' && t.dataset.r !== k));
+  }
+
   /* ── 열람 창 ── */
   const dz = $('#dossier'), dzImg = $('#dzImg'), dzBody = $('#dzBody');
   let current = null, view = 'portrait';
@@ -44,6 +79,11 @@
     <div class="curtain" role="button" tabindex="0" aria-expanded="false">
       <div class="curtain-veil"><span class="cv-bars" aria-hidden="true"></span><span class="cv-label">${label}<small>눌러서 열람</small></span></div>
       <div class="curtain-body">${list(arr)}</div>
+    </div>`;
+  const curtainRaw = (html, label) => `
+    <div class="curtain" role="button" tabindex="0" aria-expanded="false">
+      <div class="curtain-veil"><span class="cv-bars" aria-hidden="true"></span><span class="cv-label">${label}<small>눌러서 열람</small></span></div>
+      <div class="curtain-body raw">${html}</div>
     </div>`;
   const tags = t => `
     <div class="tagbox"><code>${esc(t)}</code><button class="copy" data-copy="${esc(t)}">복사</button></div>`;
@@ -105,6 +145,30 @@
       ${sec('NAI 외형 태그', 'APPEARANCE TAGS', tags(a.tags))}`;
   }
 
+  function bestiaryBody(b) {
+    const r = R[b.r0], t = R[b.r1];
+    const facts = [['출몰지', b.where], ['형태', b.form]].concat(b.lure ? [['유인', b.lure]] : []);
+    const classified = `
+      <p class="dz-cond"><b>돌변 조건</b>${esc(b.turn)}</p>
+      <ol class="dz-omens">${b.omens.map((o, i) => `<li><span class="lamp l${i + 1}"></span><b>전조 ${i + 1}</b><span>${esc(o)}</span></li>`).join('')}</ol>
+      <div class="dz-change" style="--c2:${t.c}"><b>노선 변경 · ${t.ko}</b><p>${esc(b.change)}</p></div>
+      <div class="dz-master"><b>마스터키 앞에서</b><p>${esc(b.master)}</p></div>
+      ${b.secret ? list(b.secret) : ''}`;
+    return `
+      <header class="dz-head bhead" style="--c:${r.c};--c2:${t.c}">
+        <span class="bc-clip" aria-hidden="true"></span>
+        <div class="bc-head"><p class="dz-kicker mono">괴이도감 No.${b.no} · 부산 연구소</p><span class="bc-site">${esc(b.site)}</span></div>
+        <h2 id="dzName">${esc(b.ko)}<small>${b.en}</small></h2>
+        <div class="bc-foot"><span class="stamp">${r.ko}</span><span class="bc-arrow">LINE CHANGE</span><span class="stamp turn">${t.ko}</span></div>
+        <p class="dz-summary">${esc(b.line)}</p>
+      </header>
+      ${sec('현실 괴담', 'RUMOR', `<p class="dz-rumor">${esc(b.goedam)}</p>`)}
+      ${sec('관측 기록', 'FIELD RECORD', `<dl class="dz-ab">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`)}
+      ${sec('규칙', 'RULE', `<div class="dz-rule"><p><b>지킬 것</b>${esc(b.rule)}</p><p><b>어기면</b>${esc(b.breach)}</p></div>`)}
+      ${sec('사무소 대처', 'HANDLING', `<p>${esc(b.handling)}</p>${b.note ? `<p class="dz-note">${esc(b.note)}</p>` : ''}`)}
+      ${sec('돌변 기록', 'CLASSIFIED', curtainRaw(classified, '기밀 · 스포일러'))}`;
+  }
+
   function setView(v) {
     view = v;
     dzImg.src = `${IMG}${current.img}_${v}.webp`;
@@ -113,19 +177,20 @@
   }
 
   function open(kind, id, push = true) {
-    const data = (kind === 'office' ? OFFICE : ANOM).find(x => x.id === id);
+    const src = kind === 'office' ? OFFICE : kind === 'bestiary' ? BEST : ANOM;
+    const data = src.find(x => (kind === 'bestiary' ? x.no : x.id) === id);
     if (!data) return;
     current = data;
     dz.dataset.kind = kind;
-    dzImg.alt = data.name;
-    dzBody.innerHTML = kind === 'office' ? officeBody(data) : anomalyBody(data);
-    setView('portrait');
+    dzImg.alt = data.name || data.ko;
+    dzBody.innerHTML = kind === 'office' ? officeBody(data) : kind === 'bestiary' ? bestiaryBody(data) : anomalyBody(data);
+    if (kind !== 'bestiary') setView('portrait'); else dzImg.removeAttribute('src');
     dz.hidden = false;
     document.documentElement.classList.add('lock');
     requestAnimationFrame(() => dz.classList.add('show'));
     dz.querySelector('.dz').scrollTop = 0; dzBody.scrollTop = 0;
     dz.querySelector('.dz-close').focus({ preventScroll: true });
-    if (push) history.pushState({ dz: id, kind }, '', `#${kind === 'office' ? 'p' : 'a'}-${id}`);
+    if (push) history.pushState({ dz: id, kind }, '', `#${({ office: 'p', anomaly: 'a', bestiary: 'b' })[kind]}-${id}`);
   }
 
   function close(fromPop = false) {
@@ -137,6 +202,8 @@
   }
 
   document.addEventListener('click', e => {
+    const dw = e.target.closest('#drawers .drawer');
+    if (dw) return filterRank(dw.dataset.r);
     const card = e.target.closest('[data-kind][data-id]');
     if (card) return open(card.dataset.kind, card.dataset.id);
     if (e.target.closest('[data-close]')) return close();
@@ -163,9 +230,9 @@
   window.addEventListener('popstate', e => {
     if (e.state && e.state.dz) open(e.state.kind, e.state.dz, false); else close(true);
   });
-  // 직접 링크(#p-jinwon / #a-keeper)로 들어온 경우
-  const m = location.hash.match(/^#([pa])-(\w+)$/);
-  if (m) { history.replaceState(null, '', location.pathname); open(m[1] === 'p' ? 'office' : 'anomaly', m[2]); }
+  // 직접 링크(#p-jinwon / #a-keeper / #b-01)로 들어온 경우
+  const m = location.hash.match(/^#([pab])-(\w+)$/);
+  if (m) { history.replaceState(null, '', location.pathname); open(({ p: 'office', a: 'anomaly', b: 'bestiary' })[m[1]], m[2]); }
 
   /* ── 상단 노선 표시줄 ── */
   const links = [...document.querySelectorAll('.rail-line a')];

@@ -27,6 +27,7 @@
     <a href="#lines"><i></i><b>노선 등급</b></a>
     <a href="#office"><i></i><b>사무소</b></a>
     <a href="#anomalies"><i></i><b>괴이</b></a>
+    <a href="#bestiary"><i></i><b>도감</b></a>
     <a href="#routes"><i></i><b>승차권</b></a>
     <a href="#system"><i></i><b>시스템</b></a>
   </nav>
@@ -222,9 +223,26 @@
     <header class="sec-head">
       <p class="eyebrow">OBSERVED · 괴이 진영</p>
       <h2 class="h2">관측 기록이 남은 괴현상존재.</h2>
-      <p class="lead">도감 세 권을 채울 만큼 측정되었지만, 사무소의 이야기와 깊이 엮인 것은 이들이다. 각자 사무소 사람 하나와 이어져 있고, 저마다 인간과 결이 다른 방식으로 마스터키를 아낀다.</p>
+      <p class="lead">도감에 오른 종은 많지만, 사무소의 이야기와 깊이 엮인 것은 이 여섯이다. 각자 사무소 사람 하나와 이어져 있고, 저마다 인간과 결이 다른 방식으로 마스터키를 아낀다.</p>
     </header>
     <div class="obsgrid" id="anomalyGrid"></div>
+  </div>
+</section>
+
+<!-- ───────── BESTIARY ───────── -->
+<section class="sec sec-archive" id="bestiary">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">BESTIARY · 괴이도감</p>
+      <h2 class="h2">부산 연구소 편찬,<br>서울 관할 서른 종.</h2>
+      <p class="lead">도감에 실린 것은 개체가 아니라 <em>종</em>이다. 같은 괴담이 서울 곳곳에서 따로따로 새어 나온다. 현실에 도는 소문은 누구나 알지만, 규칙과 돌변 조건을 아는 것은 여행자뿐이다.</p>
+    </header>
+
+    <div class="cabinet" role="tablist" aria-label="노선 등급별 서랍" id="drawers"></div>
+    <div class="census" id="census" aria-hidden="true"></div>
+
+    <div class="cardfile" id="cardfile" aria-live="polite"></div>
+    <p class="note bnote">돌변 조건과 전조, 노선 변경 이후의 기록은 기밀로 묶여 있습니다. 카드를 연 뒤 장막을 걷어야 보입니다.</p>
   </div>
 </section>
 
@@ -316,6 +334,7 @@
 </div>
 
 <script src="data.js"></script>
+<script src="bestiary.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
