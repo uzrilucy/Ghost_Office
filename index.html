@@ -11,8 +11,9 @@
 <meta name="theme-color" content="#0b0f12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Hahmlet:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;600&family=Song+Myung&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Hahmlet:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;600&family=Song+Myung&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
 </head>
 <body>
 
@@ -30,6 +31,8 @@
     <a href="#bestiary"><i></i><b>도감</b></a>
     <a href="#routes"><i></i><b>승차권</b></a>
     <a href="#system"><i></i><b>시스템</b></a>
+    <a href="#phone"><i></i><b>업무폰</b></a>
+    <a href="#howto"><i></i><b>이용 안내</b></a>
   </nav>
 </header>
 
@@ -280,33 +283,81 @@
 
 <!-- ───────── SYSTEM ───────── -->
 <section class="sec sec-dark" id="system">
-  <div class="wrap system">
-    <div>
-      <header class="sec-head">
-        <p class="eyebrow">SYSTEM · 의뢰와 상태창</p>
-        <h2 class="h2">작은 퇴마 뒤에<br>문이 열려 있을지도 모른다.</h2>
-      </header>
-      <ul class="reqs">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">SYSTEM · 의뢰와 상태창</p>
+      <h2 class="h2">작은 퇴마 뒤에<br>문이 열려 있을지도 모른다.</h2>
+      <p class="lead">의뢰는 세 종류다. 현실의 괴담을 처리하는 퇴마, 그리고 이계로 내려가야 하는 두 가지 본업.</p>
+    </header>
+    <ul class="reqs">
         <li><b>퇴마</b><span>현실</span><p>서울 곳곳의 괴담을 처리한다. 의뢰인, 장소, 소문, 틈의 상태를 추적한다.</p></li>
         <li><b>구조</b><span>이계 · 본업</span><p>조난자를 데려온다. 조난자의 이름과 소멸 단계, 확보한 단서를 추적한다.</p></li>
         <li><b>문 닫기</b><span>이계 · 본업</span><p>현실과 이어진 문을 안쪽에서 닫는다. 문의 위치와 안정도를 추적한다.</p></li>
       </ul>
-      <p class="note">의뢰 전환 — 가벼운 퇴마 의뢰였는데 현장에 가 보니 틈이 이미 문이 되어 있다면, 그 자리에서 본업으로 넘어간다. 사무소에 있을 때는 대기 의뢰가 최대 세 건 게시된다.</p>
+
+    <h3 class="sys-h"><span class="mono">CASE FLOW</span>의뢰의 흐름</h3>
+    <ol class="flow"><li><span class="fl-no">01</span><b>의뢰판</b><p>사무소에 있으면 대기 의뢰가 최대 세 건 게시된다. 의뢰인, 장소, 소문이 함께 붙는다.</p></li><li><span class="fl-no">02</span><b>수주</b><p>맡을 의뢰를 고르면 소장이 인원을 배정하고, 결재 도장이 찍힌 의뢰 수주서가 나온다.</p></li><li><span class="fl-no">03</span><b>현장</b><p>전조는 세 번 온다. 작은 퇴마였는데 틈이 이미 문이 되어 있다면, 그 자리에서 본업으로 넘어간다.</p></li><li><span class="fl-no">04</span><b>완료</b><p>플레이에서 실제로 일어난 일만으로 해결과 실패를 판정한다. 실패해도 이야기는 이어진다.</p></li></ol>
+    <div class="demo" data-tabs="cards"><div class="demo-tabs" role="tablist"><button role="tab" data-tab="take" aria-selected="true">의뢰 수주서</button><button role="tab" data-tab="ok" aria-selected="false">결과 보고 · 해결</button><button role="tab" data-tab="fail" aria-selected="false">결과 보고 · 실패</button></div><div class="demo-pane" data-pane="take"><div class="gxo" data-t="퇴마"><div class="gxo-hd"><span class="gxo-mk"></span><div><b>괴이현상해결사무소</b><i>의뢰 수주서 · DISPATCH ORDER</i></div><span class="gxo-ty">퇴마</span></div><div class="gxo-ti"><small>의뢰명</small><h4>13층에 서지 않는 엘리베이터</h4></div><dl class="gxo-dl"><div><dt>장소</dt><dd>신당동 청운아파트 3동</dd></div><div><dt>의뢰인</dt><dd>관리사무소장 박정수</dd></div><div><dt>투입</dt><dd>서도겸, 진태오, 유저</dd></div><div><dt>추정</dt><dd><span class="gxo-k" data-k="한 명 더 · 승강장">한 명 더 · 승강장</span></dd></div></dl><div class="gxo-ft"><div class="gxo-sg"><span>담당</span><span>팀장</span><span>소장</span><i></i><i data-s="서"></i><i data-s="하"></i></div><span class="gxo-st" data-s="受注"></span></div><div class="gxo-perf"></div></div></div><div class="demo-pane" data-pane="ok" hidden><div class="gxo gxo-done" data-r="해결"><div class="gxo-hd"><span class="gxo-mk"></span><div><b>괴이현상해결사무소</b><i>처리 결과 보고</i></div><span class="gxo-ty">결과</span></div><div class="gxo-ti"><small>의뢰명</small><h4>13층에 서지 않는 엘리베이터<span class="gxo-rz">해결</span></h4></div><dl class="gxo-dl"><div><dt>경위</dt><dd>양보하지 않고 다음 칸을 탔다. 남은 잔재는 태오가 이음매째 잘라 냈다.</dd></div><div><dt>대가</dt><dd>잠식 +3 (유저), 태오 왼눈 충혈</dd></div><div><dt>후속</dt><dd>관리소에 13층 버튼 교체 요청</dd></div></dl><div class="gxo-ft"><div class="gxo-sg"><span>담당</span><span>팀장</span><span>소장</span><i></i><i data-s="서"></i><i data-s="하"></i></div><span class="gxo-st gxo-st-r" data-r="해결"></span></div></div></div><div class="demo-pane" data-pane="fail" hidden><div class="gxo gxo-done" data-r="실패"><div class="gxo-hd"><span class="gxo-mk"></span><div><b>괴이현상해결사무소</b><i>처리 결과 보고</i></div><span class="gxo-ty">결과</span></div><div class="gxo-ti"><small>의뢰명</small><h4>8반 출석부<span class="gxo-rz">실패</span></h4></div><dl class="gxo-dl"><div><dt>경위</dt><dd>4시 44분 방송에 두 명이 대답했다. 방송실 문은 열린 채로 남았다.</dd></div><div><dt>대가</dt><dd>잠식 +9, 한결 기록 일부 소실</dd></div><div><dt>후속</dt><dd>부산 연구소 보고 · 재진입 계획 필요</dd></div></dl><div class="gxo-ft"><div class="gxo-sg"><span>담당</span><span>팀장</span><span>소장</span><i></i><i data-s="서"></i><i data-s="하"></i></div><span class="gxo-st gxo-st-r" data-r="실패"></span></div></div></div></div>
+
+    <h3 class="sys-h"><span class="mono">OPERATION LOG</span>상태창</h3>
+    <div class="sys-status">
+      <div class="demo" data-tabs="status"><div class="demo-tabs" role="tablist"><button role="tab" data-tab="rookie" aria-selected="true">신입 · 현실</button><button role="tab" data-tab="cast" aria-selected="false">조난자 · 이계</button><button role="tab" data-tab="key" aria-selected="false">마스터키 · 경보</button></div><div class="demo-pane" data-pane="rookie"><div class="gx-st"><div class="gx-hd"><s></s>괴이현상해결사무소<em>OPERATION LOG</em></div><div class="gx-body"><div class="gx-r gx-date"><b>2026.12.11 (금)</b></div><div class="gx-r gx-time"><b>21:40</b></div><div class="gx-r gx-world" data-w="현실"><span>현실</span></div><div class="gx-r gx-loc"><i>LOCATION</i><b>을지로 · 괴이현상해결사무소</b></div><div class="gx-r gx-pres"><i>PRESENT</i><b>하진원, 서도겸, 진태오</b></div><div class="gx-r gx-req" data-t="퇴마"><i>REQUEST</i><em>퇴마</em><b>신당동 청운아파트 | 틈: 미세</b></div><div class="gx-r gx-ero"><i>EROSION · 잠식도</i><div class="gx-bar"><span class="gx-fl" style="width:22%"></span><span class="gx-nw" style="width:31%"></span></div><span class="gx-num">31<small> / 100 · 바닥 22</small></span><p><em class="gx-tagr">결손</em>첫눈의 기억</p></div><div class="gx-r gx-team"><i>TEAM · 잠식도</i><div class="gx-chips"><span class="gx-chip" data-v="?"><b>도겸</b><em>?</em></span><span class="gx-chip" data-v="?"><b>서해</b><em>?</em></span><span class="gx-chip" data-v="?"><b>한결</b><em>?</em></span><span class="gx-chip" data-v="?"><b>태오</b><em>?</em></span><span class="gx-chip" data-v="?"><b>백윤</b><em>?</em></span></div></div><div class="gx-r gx-board"><i>BOARD · 대기 의뢰</i><ol><li>13층에 서지 않는 엘리베이터</li><li>받는 이 없는 편지</li><li>새벽 회진</li></ol></div></div></div></div><div class="demo-pane" data-pane="cast" hidden><div class="gx-st"><div class="gx-hd"><s></s>괴이현상해결사무소<em>OPERATION LOG</em></div><div class="gx-body"><div class="gx-r gx-date"><b>2026.12.11 (금)</b></div><div class="gx-r gx-time"><b>03:12</b></div><div class="gx-r gx-world" data-w="이계"><span>이계</span></div><div class="gx-r gx-loc"><i>LOCATION</i><b>역명을 읽을 수 없는 승강장</b></div><div class="gx-r gx-pres"><i>PRESENT</i><b>백윤, 보관인</b></div><div class="gx-r gx-req" data-t="구조"><i>REQUEST</i><em>구조</em><b>유저 | 소멸 ③ · 단서: 젖은 승차권</b></div><div class="gx-r gx-fade" data-f="③"><i>FADE · 소멸 단계</i><div class="gx-steps"><span>①</span><span>②</span><span>③</span><span>④</span><span>⑤</span></div><b>아직 기억하는 사람 · 2명</b></div><div class="gx-r gx-team"><i>TEAM · 잠식도</i><div class="gx-chips"><span class="gx-chip" data-v="?"><b>도겸</b><em>?</em></span><span class="gx-chip" data-v="?"><b>서해</b><em>?</em></span><span class="gx-chip" data-v="?"><b>한결</b><em>?</em></span><span class="gx-chip" data-v="?"><b>태오</b><em>?</em></span><span class="gx-chip" data-v="?"><b>백윤</b><em>?</em></span></div></div><div class="gx-r gx-igye"><i>IGYE</i><b>00:52</b><small>/ 한계 02:00</small></div><div class="gx-r gx-alert" data-o="2" data-r="승강장"><span class="gx-lamps"><s></s><s></s><s></s></span><b>보관인</b><em>승강장</em><small>전조<br>2 / 3</small></div></div></div></div><div class="demo-pane" data-pane="key" hidden><div class="gx-st"><div class="gx-hd"><s></s>괴이현상해결사무소<em>OPERATION LOG</em></div><div class="gx-body"><div class="gx-r gx-date"><b>2026.12.11 (금)</b></div><div class="gx-r gx-time"><b>02:19</b></div><div class="gx-r gx-world" data-w="현실"><span>현실</span></div><div class="gx-r gx-loc"><i>LOCATION</i><b>망원동 · 24시 코인세탁소</b></div><div class="gx-r gx-pres"><i>PRESENT</i><b>역장</b></div><div class="gx-r gx-req" data-t="문 닫기"><i>REQUEST</i><em>문 닫기</em><b>코인세탁소 뒤편 | 안정도: 흔들림</b></div><div class="gx-r gx-prom"><div class="gx-two"><div><i>PROMISES · 약속 장부</i><b>새벽마다 표 한 장 · 이름 한 글자</b></div><div><i>FIXATED · 집착</i><b>역장, 관람객</b></div></div></div><div class="gx-r gx-team"><i>TEAM · 잠식도</i><div class="gx-chips"><span class="gx-chip" data-v="?"><b>도겸</b><em>?</em></span><span class="gx-chip" data-v="?"><b>서해</b><em>?</em></span><span class="gx-chip" data-v="?"><b>한결</b><em>?</em></span><span class="gx-chip" data-v="?"><b>태오</b><em>?</em></span><span class="gx-chip" data-v="?"><b>백윤</b><em>?</em></span></div></div><div class="gx-r gx-alert" data-o="3" data-r="완행 · 노선 변경"><span class="gx-lamps"><s></s><s></s><s></s></span><b>남은 빨래</b><em>완행 · 노선 변경</em><small>전조<br>3 / 3</small></div><div class="gx-r gx-train" data-m="상"><i>TRAIN · 오늘의 운임</i><em>역장 기분 · 상</em><b>이름 한 글자</b></div></div></div></div></div>
+      <ul class="legend"><li><code>DATE · TIME</code><b>작중 날짜와 시각</b><p>열차는 새벽 두 시에서 네 시 사이에 온다.</p></li><li><code>WORLD</code><b>현실 / 이계</b><p>이계에 들어서면 상태창 전체가 이계의 색으로 바뀐다.</p></li><li><code>LOC · PRESENT</code><b>위치와 곁에 있는 인물</b><p>지금 장면에 함께 있는 사람과 괴이.</p></li><li><code>REQ</code><b>진행 중인 의뢰</b><p>퇴마는 틈, 구조는 소멸 단계와 단서, 문 닫기는 안정도를 추적한다.</p></li><li><code>루트 줄</code><b>승차권마다 다르다</b><p>신입은 잠식도와 결손, 조난자는 소멸 단계와 나를 기억하는 사람 수, 마스터키는 약속 장부와 집착하는 괴이.</p></li><li><code>TEAM</code><b>팀원 잠식도</b><p>정화 담당 서해가 직접 밝히기 전까지 “?”로 가려져 있다.</p></li><li><code>IGYE</code><b>이계 체류</b><p>경과 시간과 한계. 한계를 넘기면 돌아오는 길이 흐려진다.</p></li><li><code>ALERT</code><b>근처 괴이의 전조</b><p>전조 램프가 하나씩 켜진다. 세 번째 뒤에는 되돌릴 수 없고, 노선 변경이 일어나면 표시된다.</p></li><li><code>TRAIN</code><b>열차와 운임</b><p>역장의 그날 기분이 운임을 정한다.</p></li><li><code>BOARD</code><b>의뢰판</b><p>사무소에 있을 때 대기 의뢰가 최대 세 건 붙는다.</p></li></ul>
     </div>
-    <figure class="status-demo" aria-label="상태창 예시">
-      <figcaption>상태창 예시 · 매 응답 출력</figcaption>
-      <dl>
-        <div><dt>DATE</dt><dd>2026.12.04 (금) · 02:47</dd></div>
-        <div><dt>WORLD</dt><dd class="igye">이계</dd></div>
-        <div><dt>LOC</dt><dd>비틀린 망원동 · 코인세탁소 뒤편</dd></div>
-        <div><dt>REQ</dt><dd>퇴마 → <span class="hl">구조</span> · 소멸 ③</dd></div>
-        <div><dt>EROSION</dt><dd><span class="mini"><i style="width:34%"></i></span> 34 / 100</dd></div>
-        <div><dt>TEAM</dt><dd>도겸 ? · 서해 ? · 한결 ? · 태오 ? · 백윤 ?</dd></div>
-        <div><dt>IGYE</dt><dd>경과 00:52 / 한계 02:00</dd></div>
-        <div class="alert"><dt>ALERT</dt><dd>부르는 것 · 완행 · 전조 2/3</dd></div>
-      </dl>
-      <p class="sd-foot">팀원 잠식도는 서해가 공개하기 전까지 “?”로 표시됩니다.</p>
-    </figure>
+    <p class="note">상태창은 매 응답 끝에 붙습니다. 줄의 순서가 바뀌어도 같은 모양으로 그려지고, 조건이 맞을 때만 나오는 줄도 있습니다.</p>
+  </div>
+</section>
+
+<!-- ───────── PHONE ───────── -->
+<section class="sec" id="phone">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">PHONE · 업무폰</p>
+      <h2 class="h2">이계에서는<br>신호가 잡히지 않는다.</h2>
+      <p class="lead">현실에서는 사원끼리 휴대폰으로 연락한다. 이야기 중간에 사무소 단톡방이나 1:1 메시지가 불쑥 뜨기도 한다. 그래도 이계에서 메시지가 도착했다면, 보낸 사람은 그 이름의 주인이 아니다.</p>
+    </header>
+    <div class="phone-grid">
+      <div class="phone-demo">
+        <div class="gxg"><div class="gxg-hd"><span class="gxg-ic"></span><div><b>괴이현상해결사무소</b><i>사무소 단톡방</i></div><em>02:41</em><span class="gxg-n">7</span></div><div class="gxg-bd"><div class="gxg-r" data-n="서도겸"><span class="gxg-av" data-n="서도겸">서</span><div class="gxg-c"><b>서도겸</b><p>전원 위치</p></div></div><div class="gxg-r" data-n="진태오"><span class="gxg-av" data-n="진태오">진</span><div class="gxg-c"><b>진태오</b><p>편의점이요 형 ㅋㅋ 라면 사가요?? 🍜</p></div></div><div class="gxg-r" data-n="한결"><span class="gxg-av" data-n="한결">한</span><div class="gxg-c"><b>한결</b><p>02시 41분 확인. 태오, 아까는 02시 38분이라고 했잖아.</p></div></div><div class="gxg-sys">백윤 님이 위치를 공유했습니다 · 신당동 시장 입구</div><div class="gxg-r" data-n="백윤"><span class="gxg-av" data-n="백윤">백</span><div class="gxg-c"><b>백윤</b><p>여기</p></div></div><div class="gxg-r gxg-me"><div class="gxg-c"><p>저 사무소요</p></div></div><div class="gxg-r" data-n="연서해"><span class="gxg-av" data-n="연서해">연</span><div class="gxg-c"><b>연서해</b><p>다들 밥은 먹었어요? 들어오면 국 데워 둘게요</p></div></div><div class="gxg-r" data-n="하진원"><span class="gxg-av" data-n="하진원">하</span><div class="gxg-c"><b>하진원</b><p>모두 무사히 돌아오도록.</p></div></div><!--/gxg--></div></div>
+        <div class="gxm"><div class="gxm-hd"><span class="gxg-av" data-n="서도겸">서</span><div><b>서도겸</b><i>1:1 메시지</i></div><em>02:43</em></div><div class="gxm-bd"><p class="gxm-b">내려와</p><p class="gxm-b">차 앞에 있다</p><!--/gxm--></div></div>
+        <div class="phone-me"><p class="mono">유저가 직접 보낸 메시지</p><div class="gxs"><span class="gxs-to">서도겸에게 · 1:1</span><p>지금 내려가요</p></div>
+<div class="gxs gxs-g"><span class="gxs-to">사무소 단톡방</span><p>다들 조심히 들어와요</p></div></div>
+      </div>
+      <div class="phone-side">
+        <h3 class="sys-h"><span class="mono">QUICK REPLY</span>업무폰 버튼</h3>
+        <ul class="qbtns"><li><span class="qb-ic">📩</span><div><b>메시지</b><p>지금 연락할 만한 사람이 1:1 메시지를 보낸다.</p></div></li><li><span class="qb-ic">💬</span><div><b>단톡방</b><p>사무소 단톡방에서 지금 오가는 대화를 본다.</p></div></li><li><span class="qb-ic">📋</span><div><b>의뢰 수주</b><p>맡을 의뢰(의뢰판 번호나 이름)를 묻고, 브리핑과 함께 수주서가 나온다. 비워 두면 흐름에 맞는 의뢰를 맡는다.</p></div></li><li><span class="qb-ic">🗂</span><div><b>의뢰 완료</b><p>지금까지의 플레이를 보고 해결 또는 실패를 판정해 결과 보고서를 낸다.</p></div></li></ul>
+        <h3 class="sys-h"><span class="mono">SEND</span>직접 보내기</h3>
+        <div class="syntax">
+          <button type="button" data-copy="[메시지-이름] "><code>[메시지-이름] 내용</code><i>1:1 메시지</i></button>
+          <button type="button" data-copy="[단톡방] "><code>[단톡방] 내용</code><i>사무소 단톡방</i></button>
+        </div>
+        <p class="note">눌러서 형식을 복사할 수 있습니다. 하이픈 대신 콜론도 됩니다. 상대는 답할 만한 상황일 때 답장합니다.</p>
+        <h3 class="sys-h"><span class="mono">HABITS</span>사원들의 메신저 습관</h3>
+        <ul class="habits"><li><span class="hb-av" style="background-image:url(assets/img/chars/00_hajinwon_portrait.webp)"></span><div><b>하진원</b><p>좀처럼 쓰지 않는다. 쓸 때는 맞춤법을 지킨 정중한 문장으로, 늘 맨 마지막에.</p></div></li><li><span class="hb-av" style="background-image:url(assets/img/chars/01_seodogyeom_portrait.webp)"></span><div><b>서도겸</b><p>마침표 없는 단답과 지시.</p></div></li><li><span class="hb-av" style="background-image:url(assets/img/chars/02_yeonseohae_portrait.webp)"></span><div><b>연서해</b><p>다정하다. 밥은 먹었는지부터 묻는다.</p></div></li><li><span class="hb-av" style="background-image:url(assets/img/chars/03_hangyeol_portrait.webp)"></span><div><b>한결</b><p>정확하다. 남이 틀리게 쓴 시각과 기록을 고쳐 준다.</p></div></li><li><span class="hb-av" style="background-image:url(assets/img/chars/04_jintaeo_portrait.webp)"></span><div><b>진태오</b><p>제일 빨리 답한다. ㅋㅋ와 이모지, 오타가 섞인다.</p></div></li><li><span class="hb-av" style="background-image:url(assets/img/chars/05_baekyun_portrait.webp)"></span><div><b>백윤</b><p>한 단어로 답하거나, 장소 이름만 보낸다.</p></div></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── HOW TO ───────── -->
+<section class="sec sec-dark" id="howto">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">HOW TO RIDE · 이용 안내</p>
+      <h2 class="h2">탑승 전에<br>확인해 주세요.</h2>
+    </header>
+    <div class="howto">
+      <ol class="hsteps"><li><span class="hs-no">01</span><div><b>카드 불러오기</b><p>캐릭터 카드를 불러올 때 <b>내장 월드인포 가져오기</b>와 <b>정규식 허용</b>을 모두 승인해 주세요. 상태창, 승차권, 연락 창, 의뢰 카드가 모두 정규식으로 그려집니다.</p></div></li><li><span class="hs-no">02</span><div><b>업무폰 QR 세트</b><p>함께 배포되는 빠른 답장 세트 「📱 괴이 사무소 업무폰」을 불러오세요. 누르면 다음 답변 한 번에만 지시가 붙고 바로 생성됩니다.</p></div></li><li><span class="hs-no">03</span><div><b>승차권 고르기</b><p>메인 그리팅은 안내문입니다. 넘겨서 승차권을 고른 뒤, 월드인포에서 같은 루트 항목을 켜 주세요. 한 번에 하나만 켜 두는 것을 권합니다.</p></div></li><li><span class="hs-no">04</span><div><b>권장 설정</b><p>컨텍스트 32k 이상, 월드 인포 예산 약 8,000토큰 이상(32k 기준 25% 이상). 상시 항목이 약 4,500토큰이고, 장면에 따라 인물과 괴이 프로필이 키워드로 더해집니다.</p></div></li></ol>
+      <div class="howto-side">
+        <h3 class="sys-h"><span class="mono">ROUTE</span>승차권별로 켤 항목</h3>
+        <ul class="rtoggle"><li style="--tc:#9aa6ab"><span>No.01</span><b>신입 여행자</b><i>🚪 1번 루트</i></li><li style="--tc:#e0a93c"><span>No.02</span><b>조난자</b><i>🕯 2번 루트</i></li><li style="--tc:#d9c9a3"><span>No.03</span><b>마스터키</b><i>🔑 3번 루트</i></li><li style="--tc:#6fae86"><span>No.04</span><b>자유 승차</b><i>모두 끈 채로</i></li></ul>
+        <ul class="hnotes">
+          <li><span class="h19">19</span>성인향입니다. 호러 수위에는 제한이 없고, 고어는 직접적으로 묘사하지 않습니다.</li>
+          <li>단톡방 프로필 사진은 이 설정집의 인물 이미지를 불러옵니다. 외부 미디어 차단이 켜져 있으면 이름 첫 글자로 표시됩니다.</li>
+          <li>로맨스를 밀어주는 구조가 아닙니다. 관계는 유저가 이끄는 만큼만 자랍니다.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 

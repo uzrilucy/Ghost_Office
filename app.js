@@ -254,3 +254,19 @@
   const onScroll = () => rail.classList.toggle('solid', scrollY > innerHeight * 0.6);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
+
+/* ── 시스템 미리보기 탭 · 형식 복사 ── */
+document.addEventListener('click', e => {
+  const tab = e.target.closest('[data-tabs] [data-tab]');
+  if (tab) {
+    const box = tab.closest('[data-tabs]'), k = tab.dataset.tab;
+    box.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b === tab));
+    box.querySelectorAll('.demo-pane').forEach(p => { p.hidden = p.dataset.pane !== k; });
+    return;
+  }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) {
+    const done = () => { cp.classList.add('copied'); setTimeout(() => cp.classList.remove('copied'), 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(cp.dataset.copy).then(done, done); else done();
+  }
+});
